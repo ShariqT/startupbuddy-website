@@ -1,0 +1,409 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogThumb from '../components/BlogThumb.astro';
+import { blogHeader, categories, featuredPost, posts, popularArticles } from '../data/blog';
+---
+
+<BaseLayout
+  title="Blog"
+  description="Insights, guides, and strategies for Indie Developers and founders building the next big thing."
+>
+  <section class="blog">
+    <div class="container">
+      <!-- Header bar -->
+      <div class="blog-head">
+        <div class="blog-head-copy">
+          <div class="blog-title">
+            <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path
+                d="M20 3 8 18h6l-2 11L24 13h-6l2-10Z"
+                fill="var(--color-accent)"
+                stroke="var(--color-accent-2)"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h1>{blogHeader.title}</h1>
+          </div>
+          <p>{blogHeader.subtitle}</p>
+        </div>
+
+        <!-- <form class="search" role="search" action="#" method="get">
+          <input
+            type="search"
+            name="q"
+            placeholder={blogHeader.searchPlaceholder}
+            aria-label="Search articles"
+          />
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="2" />
+              <path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form> -->
+      </div>
+
+      <!-- Category tabs -->
+      <nav class="tabs" aria-label="Blog categories">
+        {
+          categories.map((category, i) => (
+            <a href="#" class={i === 0 ? 'tab active' : 'tab'} aria-current={i === 0 ? 'true' : undefined}>
+              {category}
+            </a>
+          ))
+        }
+      </nav>
+
+      <!-- Content grid -->
+      <div class="grid">
+        <!-- Featured post -->
+        <a class="featured" href={featuredPost.href}>
+          <div class="featured-thumb">
+            <BlogThumb variant={featuredPost.thumb} />
+          </div>
+          <div class="featured-body">
+            <span class="tag">{featuredPost.category}</span>
+            <h2>{featuredPost.title}</h2>
+            <p>{featuredPost.excerpt}</p>
+            <p class="meta">Published on {featuredPost.date} · {featuredPost.author}</p>
+          </div>
+        </a>
+
+        <!-- Stacked article cards -->
+        <div class="stack">
+          {
+            posts.map((post) => (
+              <a class="card" href={post.href}>
+                <div class="card-thumb">
+                  <BlogThumb variant={post.thumb} />
+                </div>
+                <div class="card-body">
+                  <span class="tag">{post.category}</span>
+                  <h3>{post.title}</h3>
+                  <p class="meta">{post.date}</p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+
+        <!-- Popular articles -->
+        <!-- <aside class="popular">
+          <h2>{popularArticles.title}</h2>
+          <ul>
+            {
+              popularArticles.items.map((item) => (
+                <li>
+                  <a href={item.href}>
+                    <span class="bullet" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" fill="none">
+                        <path d="M5 3h8a2 2 0 0 1 2 2v12l-6-3-6 3V5a2 2 0 0 1 2-2Z" fill="#45c4f9" />
+                      </svg>
+                    </span>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </aside> -->
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog {
+    padding-block: 2.5rem 1rem;
+  }
+
+  /* Header bar */
+  .blog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background: var(--color-bg-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 1.6rem 1.9rem;
+  }
+
+  .blog-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  }
+
+  .blog-head-copy > p {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    max-width: 30rem;
+  }
+
+  .search {
+    position: relative;
+    flex-shrink: 0;
+    width: min(20rem, 100%);
+  }
+
+  .search input {
+    width: 100%;
+    padding: 0.65rem 2.6rem 0.65rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: #0d1626;
+    color: var(--color-heading);
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+
+  .search input::placeholder {
+    color: var(--color-text-dim);
+  }
+
+  .search button {
+    position: absolute;
+    right: 0.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .search button:hover {
+    color: var(--color-accent);
+  }
+
+  .search button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    background: #1d2f50;
+    border: 1px solid var(--color-border);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    padding: 0.5rem 0.9rem;
+  }
+
+  .tab {
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-text);
+    transition: color 150ms ease, background 150ms ease;
+  }
+
+  .tab:hover {
+    color: var(--color-heading);
+  }
+
+  .tab.active {
+    background: linear-gradient(100deg, var(--color-accent-2), var(--color-accent));
+    color: var(--color-on-accent);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.05fr 0.9fr;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+    align-items: start;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .meta {
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+  }
+
+  /* Featured card */
+  .featured {
+    display: block;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: transform 150ms ease, border-color 150ms ease;
+  }
+
+  .featured:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent);
+  }
+
+  .featured-thumb :global(svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .featured-body {
+    padding: 1.4rem 1.5rem 1.6rem;
+  }
+
+  .featured-body h2 {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+
+  .featured-body > p:not(.meta) {
+    margin-top: 0.7rem;
+    font-size: 0.92rem;
+  }
+
+  .featured-body .meta {
+    margin-top: 0.9rem;
+  }
+
+  /* Stacked cards */
+  .stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: transform 150ms ease, border-color 150ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent);
+  }
+
+  .card-thumb {
+    height: 100%;
+    min-height: 6.5rem;
+  }
+
+  .card-thumb :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .card-body {
+    padding: 0.9rem 1rem 0.9rem 0;
+  }
+
+  .card-body h3 {
+    margin-top: 0.35rem;
+    font-size: 0.98rem;
+    line-height: 1.4;
+  }
+
+  .card-body .meta {
+    margin-top: 0.5rem;
+  }
+
+  /* Popular articles */
+  .popular {
+    background: var(--color-bg-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.4rem;
+  }
+
+  .popular h2 {
+    font-size: 1.05rem;
+  }
+
+  .popular ul {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .popular a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.5rem 0.6rem;
+    margin-inline: -0.6rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--color-text);
+    transition: color 150ms ease, background 150ms ease;
+  }
+
+  .popular a:hover {
+    color: var(--color-heading);
+    background: rgba(69, 196, 249, 0.08);
+  }
+
+  .bullet {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: #0d1626;
+    border: 1px solid var(--color-border);
+  }
+
+  .bullet svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .popular {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .blog-head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

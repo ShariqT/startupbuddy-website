@@ -1,0 +1,142 @@
+---
+import Terminal from './Terminal.astro';
+import TechStack from './TechStack.astro';
+import { showcase } from '../data/site';
+---
+
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="layout">
+      <div class="left">
+        <h2>{showcase.title}</h2>
+        <Terminal />
+      </div>
+
+      <div class="points">
+        {
+          showcase.points.map((point) => (
+            <div class="point">
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+              {point.showStack && <TechStack />}
+            </div>
+          ))
+        }
+      </div>
+
+      <aside class="cta-card" id="pricing">
+        <div class="stars" aria-hidden="true"></div>
+        <h3>
+          {showcase.cta.title}
+          <span class="accent-text">{showcase.cta.subtitle}</span>
+        </h3>
+        <a class="btn btn-accent" href={showcase.cta.button.href}>
+          {showcase.cta.button.label}
+        </a>
+        <svg class="rocket" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M30 6c6 2 10 6 12 12-5 3-10 6-15 7l-4-4c1-5 4-10 7-15Z" fill="#e8eef8" />
+          <circle cx="32" cy="16" r="3" fill="#38bdf8" />
+          <path d="M22 22l-8 8 4 4 8-8" fill="#38bdf8" />
+          <path d="M17 35c-2 2-6 3-9 3 0-3 1-7 3-9" stroke="#f6c453" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-rows: auto auto;
+    gap: 2.5rem 3rem;
+    align-items: start;
+  }
+
+  .left {
+    grid-row: span 2;
+  }
+
+  .left h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    max-width: 22rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .points {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  .point h3 {
+    font-size: 1.05rem;
+  }
+
+  .point p {
+    margin-top: 0.35rem;
+    font-size: 0.98rem;
+  }
+
+  /* CTA card */
+  .cta-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    padding: 2.2rem 2rem 2.4rem;
+    text-align: center;
+    background:
+      radial-gradient(24rem 14rem at 80% 110%, rgba(56, 189, 248, 0.25), transparent 65%),
+      linear-gradient(150deg, #101d38 0%, #0b1730 60%, #0e1d3d 100%);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .cta-card h3 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .cta-card .accent-text {
+    display: block;
+  }
+
+  .cta-card .btn {
+    margin-top: 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  .rocket {
+    position: absolute;
+    right: 8%;
+    bottom: 8%;
+    width: 42px;
+    transform: rotate(8deg);
+    opacity: 0.95;
+  }
+
+  /* tiny starfield */
+  .stars,
+  .stars::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background-image:
+      radial-gradient(1.5px 1.5px at 15% 25%, #e8eef8 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 15%, #e8eef8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 85% 45%, #8ea2c4 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 70%, #8ea2c4 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 85%, #e8eef8 50%, transparent 51%);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .left {
+      grid-row: auto;
+    }
+  }
+</style>

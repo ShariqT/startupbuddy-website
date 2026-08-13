@@ -1,0 +1,96 @@
+---
+/**
+ * Flat-style placeholder thumbnails for blog cards.
+ * Variants: 'code' (dev at terminal), 'team' (meeting), 'chart'
+ * (growth graph), 'deal' (handshake). Swap for real cover images later.
+ */
+import type { ThumbVariant } from '../data/blog';
+
+interface Props {
+  variant: ThumbVariant;
+}
+
+const { variant } = Astro.props;
+---
+
+{
+  variant === 'code' && (
+    <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="240" fill="#13213a" />
+      <ellipse cx="200" cy="140" rx="170" ry="90" fill="#3ddc97" opacity="0.07" />
+      <rect x="150" y="38" width="200" height="120" rx="10" fill="#e8eef8" />
+      <rect x="150" y="38" width="200" height="18" rx="9" fill="#cfd9ea" />
+      <circle cx="163" cy="47" r="3.5" fill="#f26d6d" />
+      <circle cx="175" cy="47" r="3.5" fill="#f6c453" />
+      <circle cx="187" cy="47" r="3.5" fill="#3ddc97" />
+      <rect x="158" y="62" width="184" height="88" rx="4" fill="#0d1626" />
+      <g stroke-linecap="round" stroke-width="6">
+        <path d="M172 80h56" stroke="#3ddc97" />
+        <path d="M172 96h96" stroke="#45c4f9" />
+        <path d="M184 112h64" stroke="#5b6c8f" />
+        <path d="M172 128h44" stroke="#3ddc97" />
+      </g>
+      <circle cx="94" cy="120" r="22" fill="#f0c9a6" />
+      <path d="M72 114c2-16 18-25 30-21 10 3 16 12 14 21-12 3-32 4-44 0Z" fill="#0b1322" />
+      <path d="M64 146c12-10 50-11 60 2 8 11 10 34 5 46H60c-4-17-5-37 4-48Z" fill="#3b82f6" />
+      <path d="M112 158c14 7 30 16 42 25l-7 10c-14-7-31-16-44-24-6-4 2-15 9-11Z" fill="#3b82f6" />
+      <circle cx="158" cy="188" r="7" fill="#f0c9a6" />
+      <rect x="40" y="196" width="320" height="10" rx="5" fill="#27395c" />
+    </svg>
+  )
+}
+{
+  variant === 'team' && (
+    <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="240" fill="#15264a" />
+      <rect x="60" y="150" width="280" height="14" rx="7" fill="#8ea2c4" />
+      <rect x="90" y="164" width="12" height="50" rx="5" fill="#5b6c8f" />
+      <rect x="298" y="164" width="12" height="50" rx="5" fill="#5b6c8f" />
+      <circle cx="120" cy="92" r="18" fill="#f0c9a6" />
+      <path d="M103 87c2-13 15-20 25-17 8 2 13 10 11 17-10 3-26 3-36 0Z" fill="#0b1322" />
+      <path d="M96 118c10-8 38-9 46 2 6 8 7 22 5 30H92c-2-11-2-24 4-32Z" fill="#3b82f6" />
+      <circle cx="200" cy="84" r="18" fill="#e8b48c" />
+      <path d="M183 79c2-13 15-20 25-17 8 2 13 10 11 17-10 3-26 3-36 0Z" fill="#2e1c10" />
+      <path d="M176 110c10-8 38-9 46 2 6 8 7 22 5 30h-55c-2-11-2-24 4-32Z" fill="#3ddc97" />
+      <circle cx="280" cy="92" r="18" fill="#f0c9a6" />
+      <path d="M263 87c2-13 15-20 25-17 8 2 13 10 11 17-10 3-26 3-36 0Z" fill="#402a18" />
+      <path d="M256 118c10-8 38-9 46 2 6 8 7 22 5 30h-55c-2-11-2-24 4-32Z" fill="#8b5cf6" />
+      <rect x="140" y="132" width="50" height="30" rx="4" fill="#cfd9ea" />
+      <rect x="216" y="132" width="50" height="30" rx="4" fill="#cfd9ea" />
+    </svg>
+  )
+}
+{
+  variant === 'chart' && (
+    <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="240" fill="#13213a" />
+      <rect x="70" y="40" width="260" height="160" rx="10" fill="#0d1626" stroke="#27395c" stroke-width="2" />
+      <g stroke="#27395c" stroke-width="1.5">
+        <path d="M90 170h220M90 136h220M90 102h220M90 68h220" />
+      </g>
+      <rect x="110" y="140" width="26" height="40" rx="4" fill="#45c4f9" />
+      <rect x="152" y="118" width="26" height="62" rx="4" fill="#45c4f9" />
+      <rect x="194" y="128" width="26" height="52" rx="4" fill="#45c4f9" />
+      <rect x="236" y="96" width="26" height="84" rx="4" fill="#3ddc97" />
+      <rect x="278" y="72" width="26" height="108" rx="4" fill="#3ddc97" />
+      <path d="M116 132l48-24 44 8 46-34 44-26" stroke="#f6c453" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="m286 46 16 4-6 15" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  )
+}
+{
+  variant === 'deal' && (
+    <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="240" fill="#15264a" />
+      <ellipse cx="200" cy="210" rx="150" ry="16" fill="#0d1626" opacity="0.5" />
+      <circle cx="140" cy="74" r="20" fill="#f0c9a6" />
+      <path d="M121 68c2-14 16-22 27-19 9 3 15 11 12 19-11 3-28 3-39 0Z" fill="#0b1322" />
+      <path d="M112 102c10-9 42-10 52 2 8 10 10 60 6 96h-62c-4-36-5-87 4-98Z" fill="#243a5e" />
+      <circle cx="260" cy="74" r="20" fill="#e8b48c" />
+      <path d="M241 68c2-14 16-22 27-19 9 3 15 11 12 19-11 3-28 3-39 0Z" fill="#402a18" />
+      <path d="M236 102c10-9 42-10 52 2 8 10 10 60 6 96h-62c-4-36-5-87 4-98Z" fill="#1f3f66" />
+      <path d="M156 118c14 8 26 16 38 26 12-10 24-18 38-26 6 8 4 18-4 24l-22 16a16 16 0 0 1-24 0l-22-16c-8-6-10-16-4-24Z" fill="#f0c9a6" />
+      <path d="M186 150h28" stroke="#d9a878" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  )
+}

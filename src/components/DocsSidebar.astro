@@ -1,0 +1,135 @@
+---
+import { docsNav } from '../data/docs';
+const { current } = Astro.props;
+---
+
+<aside class="sidebar">
+  <nav aria-label="Docs">
+    {
+      docsNav.map((section) => (
+        <div class="group">
+          <p class="group-title">
+            <span class="group-icon" aria-hidden="true">
+              {section.icon === 'rocket' && (
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M12 3c2.5.7 4.3 2.5 5 5-2 1.3-4.4 2.5-6.3 3.1l-1.8-1.8C9.5 7.4 10.7 5 12 3Z" fill="#45c4f9" />
+                  <path d="M8.6 9.4 5.5 12.5l2 2 3.1-3.1" fill="#45c4f9" />
+                  <path d="M7 15c-1 1-2.6 1.3-3.9 1.3 0-1.3.3-3 1.3-3.9" stroke="#f6c453" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              )}
+              {section.icon === 'star' && (
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="m10 2 2.4 5 5.6.7-4.1 3.8 1.1 5.5L10 14.3 5 17l1.1-5.5L2 7.7 7.6 7 10 2Z" fill="#f6c453" />
+                </svg>
+              )}
+              {section.icon === 'wrench' && (
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M13.5 2.5a4.5 4.5 0 0 0-4.3 5.8l-6 6a1.8 1.8 0 1 0 2.5 2.5l6-6a4.5 4.5 0 0 0 5.7-5.5l-2.7 2.7-2.6-.6-.6-2.6 2.7-2.7c-.2 0-.5-.1-.7-.1Z" fill="#8ea2c4" />
+                </svg>
+              )}
+              {section.icon === 'book' && (
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M4 3h9a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V3Z" fill="#45c4f9" />
+                  <path d="M4 14.5A1.5 1.5 0 0 1 5.5 13H15" stroke="#0d1626" stroke-width="1.4" />
+                  <path d="M7 6h5M7 8.5h5" stroke="#0d1626" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              )}
+              {section.icon === 'headset' && (
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M4 12v-2a6 6 0 0 1 12 0v2" stroke="#3ddc97" stroke-width="1.8" stroke-linecap="round" />
+                  <rect x="3" y="11" width="3.5" height="5" rx="1.5" fill="#3ddc97" />
+                  <rect x="13.5" y="11" width="3.5" height="5" rx="1.5" fill="#3ddc97" />
+                </svg>
+              )}
+            </span>
+            {section.title}
+          </p>
+          <ul>
+            {section.items.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class={item.id === current ? 'active' : undefined}
+                  aria-current={item.id === current ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </nav>
+</aside>
+
+<style>
+  .sidebar {
+    background: var(--color-bg-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.25rem;
+    align-self: start;
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  .group + .group {
+    margin-top: 1.5rem;
+  }
+
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    font-size: 0.98rem;
+  }
+
+  .group-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .group-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0 0 0 1.7rem;
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  ul a {
+    display: block;
+    padding: 0.28rem 0.7rem;
+    margin-left: -0.7rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    color: var(--color-text);
+    transition: color 150ms ease, background 150ms ease;
+  }
+
+  ul a:hover {
+    color: var(--color-heading);
+    background: rgba(69, 196, 249, 0.08);
+  }
+
+  ul a.active {
+    background: linear-gradient(100deg, #2fa8dd, #45c4f9);
+    color: #08131f;
+    font-weight: 800;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar {
+      position: static;
+    }
+  }
+</style>

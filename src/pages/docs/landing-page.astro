@@ -1,0 +1,384 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocsSidebar from '../../components/DocsSidebar.astro';
+import FeatureIcon from '../../components/FeatureIcon.astro';
+import { docsHero, installation, nextSteps } from '../../data/docs';
+---
+
+<BaseLayout
+  title="Docs"
+  description="StartupBuddy documentation — everything you need to build, launch, and grow your startup with the CLI."
+>
+  <section class="docs-hero">
+    <div class="container docs-hero-inner">
+      <div>
+        <h1>
+          {docsHero.headingTop}
+          <span class="cyan-text">{docsHero.headingAccent}</span>
+        </h1>
+        <p>{docsHero.subtitle}</p>
+      </div>
+      <div class="docs-hero-art">
+        <img src="/doc-drawing.png" />
+      </div>
+    </div>
+  </section>
+
+  <section class="docs-body">
+    <div class="container docs-grid">
+      <DocsSidebar current="landing-page"/>
+
+      <article class="content" id="landing-page">
+        <h2>Making the landing page</h2>
+        <p class="lede">Testing your idea in the public</p>
+        <div class="maintext">  
+          <h4>The biggest obstacle is getting your first customer</h4>
+          <p>Finding customers is the hardest part about starting a new business. It also the 
+            part that takes the most time, especially in the age of AI, where building is quicker
+            than ever.
+          </p>
+          <p>StartupBuddy will generate a landing page mockup and example prompt so you can create
+            a landing page that will collect email addresses. These email addresses represent
+            potential interest in your business and can the source of where your first customer arises.
+          </p>
+
+          <h4>Generating the landing page</h4>
+          <p>StartupBuddy will output a mockup and a prompt that you can place into any coding agent to build.</p>
+          <p>You can host your new landing page for free (or very little per month) on the following platforms:</p>
+          <ul>
+            <li>Vercel</li>
+            <li>Railway</li>
+          </ul>
+           
+
+
+
+
+
+        </div>
+              
+        
+
+        <!-- <div class="tip">
+          <svg class="tip-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M10 2a5.5 5.5 0 0 0-3 10.1c.6.4 1 1 1 1.7v.2h4v-.2c0-.7.4-1.3 1-1.7A5.5 5.5 0 0 0 10 2Z"
+              fill="#f6c453"
+            />
+            <path d="M8.5 16h3M9 18h2" stroke="#f6c453" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <p>
+            {installation.tip.prefix}
+            <code>{installation.tip.code}</code>
+            {installation.tip.suffix}
+          </p>
+        </div> -->
+
+        <h2 class="next-title">{nextSteps.title}</h2>
+        <div class="cards">
+          {
+            nextSteps.cards.map((card) => (
+              <a class="card" href={card.href}>
+                <div class="card-icon">
+                  <FeatureIcon name={card.icon as 'validate' | 'pitch' | 'launch'} />
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+              </a>
+            ))
+          }
+        </div>
+
+        <div class="feedback">
+          <span>Was this page helpful?</span>
+          <button type="button" aria-label="Yes, this page was helpful">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M6 9v8H3.5A1.5 1.5 0 0 1 2 15.5V10.5A1.5 1.5 0 0 1 3.5 9H6Zm2 8V9l3-6a1.8 1.8 0 0 1 1.7 2.4L12 8h4a2 2 0 0 1 2 2.4l-1 5A2 2 0 0 1 15 17H8Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+          <button type="button" aria-label="No, this page was not helpful">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M14 11V3h2.5A1.5 1.5 0 0 1 18 4.5v5a1.5 1.5 0 0 1-1.5 1.5H14Zm-2-8v8l-3 6a1.8 1.8 0 0 1-1.7-2.4L8 12H4a2 2 0 0 1-2-2.4l1-5A2 2 0 0 1 5 3h7Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cyan-text {
+    color: #45c4f9;
+  }
+
+  /* Hero band */
+  .docs-hero {
+    background:
+      radial-gradient(50rem 22rem at 88% 0%, rgba(69, 196, 249, 0.1), transparent 60%),
+      linear-gradient(160deg, #17263f 0%, var(--color-bg-raised) 60%, #14213a 100%);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .docs-hero-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    align-items: center;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    letter-spacing: -0.01em;
+  }
+
+  .docs-hero-inner p {
+    margin-top: 0.9rem;
+    font-size: 1.08rem;
+    max-width: 36rem;
+  }
+
+  .docs-hero-art :global(svg) {
+    width: 100%;
+    max-width: 20rem;
+    height: auto;
+    margin-left: auto;
+  }
+
+  /* Body grid */
+  .docs-body {
+    padding-block: 2.5rem 1rem;
+  }
+
+  .docs-grid {
+    display: grid;
+    grid-template-columns: 16.5rem 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .content {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .content h2 {
+    font-size: 1.6rem;
+  }
+
+  .lede {
+    margin-top: 0.4rem;
+    color: var(--color-text);
+  }
+
+  .maintext {
+    margin: 1.9rem 0 0;
+    padding: 0;
+  }
+
+  .maintext h4 {
+    gap: 0.4rem;
+    margin-top: 1rem;
+
+  }
+
+  .maintext ol {
+    ounter-reset: step;
+    list-style: none;
+  }
+
+  .maintext ol li {
+    margin-top:1rem;
+  }
+  /* Steps */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 1.9rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2.25rem;
+  }
+
+  .steps li, .maintext ol li {
+    counter-increment: step;
+  }
+
+
+  .steps h3 {
+    font-size: 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .steps h3::before {
+    content: counter(step) '.';
+    color: var(--color-heading);
+  }
+
+  .steps p, .maintext p {
+    margin-top: 0.85rem;
+    font-size: 0.95rem;
+  }
+
+  .code {
+    margin: 0.7rem 0 0;
+    padding: 0.75rem 1rem;
+    background: #0d1626;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #cfd9ea;
+    overflow-x: auto;
+  }
+
+  .code code::before {
+    content: '$ ';
+    color: #3ddc97;
+  }
+
+  /* Tip callout */
+  .tip {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.9rem;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid rgba(61, 220, 151, 0.55);
+    border-radius: var(--radius-sm);
+    background: rgba(61, 220, 151, 0.06);
+  }
+
+  .tip-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .tip p {
+    font-size: 0.95rem;
+    color: var(--color-heading);
+  }
+
+  .tip code {
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+    font-size: 0.88em;
+  }
+
+  /* Next steps cards */
+  .next-title {
+    margin-top: 2.6rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.4rem;
+  }
+
+  .card {
+    display: block;
+    background: var(--color-bg-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.4rem;
+    transition: transform 150ms ease, border-color 150ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent);
+  }
+
+  .card-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .card-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .card h3 {
+    margin-top: 1rem;
+    font-size: 1.05rem;
+  }
+
+  .card p {
+    margin-top: 0.45rem;
+    font-size: 0.9rem;
+  }
+
+  /* Feedback row */
+  .feedback {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 2.4rem;
+    font-size: 0.95rem;
+  }
+
+  .feedback button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-raised);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .feedback button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .feedback button:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  @media (max-width: 900px) {
+    .docs-hero-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .docs-hero-inner p {
+      margin-inline: auto;
+    }
+
+    .docs-hero-art {
+      display: none;
+    }
+
+    .docs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .steps,
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

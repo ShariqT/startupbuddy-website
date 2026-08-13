@@ -1,0 +1,55 @@
+---
+interface Props {
+  name: 'validate' | 'pitch' | 'launch';
+}
+
+const { name } = Astro.props;
+---
+
+{
+  name === 'validate' && (
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="28" cy="26" r="16" stroke="#cfd9ea" stroke-width="4" />
+      <path d="M40 38 52 50" stroke="#cfd9ea" stroke-width="5" stroke-linecap="round" />
+      <path
+        d="M22 26c0-4 3-7 6-7s6 3 6 7-3 7-6 7-6-3-6-7Zm3-2c1 1 5 1 6 0m-6 5c1 1 5 1 6 0"
+        stroke="#3ddc97"
+        stroke-width="2.4"
+        stroke-linecap="round"
+      />
+    </svg>
+  )
+}
+{
+  name === 'pitch' && (
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M14 30 40 18v26L14 34v-4Z" fill="#3ddc97" />
+      <path d="M40 16v30" stroke="#cfd9ea" stroke-width="4" stroke-linecap="round" />
+      <path d="M18 36v10a4 4 0 0 0 8 0v-7" stroke="#cfd9ea" stroke-width="4" stroke-linecap="round" />
+      <path
+        d="M48 22c3 1 5 3 6 6m-6 4c2 0 3 1 4 2"
+        stroke="#f6c453"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+    </svg>
+  )
+}
+{
+  name === 'launch' && (
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path
+        d="M38 10c8 2 14 8 16 16-6 4-14 8-20 10l-6-6c2-6 6-14 10-20Z"
+        fill="#e8eef8"
+      />
+      <circle cx="41" cy="23" r="4" fill="#3ddc97" />
+      <path d="M28 30 18 40l6 6 10-10" fill="#3ddc97" />
+      <path
+        d="M22 48c-3 3-8 4-12 4 0-4 1-9 4-12"
+        stroke="#f6c453"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
+    </svg>
+  )
+}
